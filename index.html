@@ -3,77 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffb3cb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#4a2050" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241529" media="(prefers-color-scheme: dark)">
 <title>Lịch cá nhân &amp; Mùa thi</title>
+<script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#ffe4ec;
-  --hdr-top:#ffb3cb;
+  /* Light palette — high-contrast plum ink on soft strawberry blush */
+  --bg:#fff3f6;
+  --hdr-bg:#ffe8ef;
   --card:#ffffff;
-  --ink:#3d1d3a;
-  --soft:#8a5a7f;
-  --line:#f5c6d6;
-  --pink:#ff6f9f;
-  --dl:#ff4f7e;
-  /* 3 màu riêng biệt cho 3 loại lịch */
-  --normal:#cfe6ff;
-  --normal-dot:#4f9cf0;
-  --important:#ffd1df;
-  --important-dot:#ff4f7e;
-  --important-soft:#b01948;
-  --important-sub:#7d2241;
-  --adhoc:#e5d9ff;
-  --adhoc-dot:#8d5cf6;
-  --we-bg:#eefaf4;
-  --empty:#f7eef6;
+  --ink:#361933;
+  --soft:#704968;
+  --line:#ebd3dc;
+  --line-strong:#d9b4c4;
+  --pink:#d12c68;
+  --on-pink:#ffffff;
+  --pink-tint:#fde3ec;
+  --dl:#c92458;
+  --ok-green:#1f8f60;
+  /* 3 màu riêng biệt cho 3 loại lịch (tỉ lệ bão hoà dịu, tương phản chữ >= 4.5:1) */
+  --normal:#e6f1ff;
+  --normal-dot:#2f7de1;
+  --normal-soft:#1e4d8c;
+  --important:#ffe5ee;
+  --important-dot:#d92b64;
+  --important-soft:#8f143c;
+  --adhoc:#efe8ff;
+  --adhoc-dot:#7b4de0;
+  --adhoc-soft:#4a2694;
+  --we-bg:#f7eaf0;
+  --empty:#f8eff3;
+
+  /* Geometry & type scale (2 panel/control radii + pill) */
+  --r-panel:18px;
+  --r-ctrl:10px;
+
+  /* Motion tokens (from taste-skill/references/motion.md) */
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo:cubic-bezier(0.16, 1, 0.3, 1);
+  --t-press:130ms;
+  --t-hover:180ms;
+  --t-ui:260ms;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#2a1630;
-    --hdr-top:#4a2050;
-    --card:#3a2142;
-    --ink:#fbe9f1;
-    --soft:#d4b3c9;
-    --line:#5a3561;
+    --bg:#221327;
+    --hdr-bg:#2a1730;
+    --card:#2d1a34;
+    --ink:#faeaf1;
+    --soft:#cbb0c4;
+    --line:#3d2547;
+    --line-strong:#563664;
     --pink:#ff8fb6;
-    --dl:#ff7aa0;
-    --normal:#24446b;
-    --normal-dot:#7ab8ff;
-    --important:#6b223b;
-    --important-dot:#ff7aa0;
-    --important-soft:#ffd0df;
-    --important-sub:#f3c2d3;
-    --adhoc:#422b66;
+    --on-pink:#221327;
+    --pink-tint:#462241;
+    --dl:#ff6b96;
+    --ok-green:#36bd82;
+    --normal:#1f3552;
+    --normal-dot:#7cb8ff;
+    --normal-soft:#b7d6ff;
+    --important:#451c2e;
+    --important-dot:#ff6b96;
+    --important-soft:#ffc2d5;
+    --adhoc:#32214f;
     --adhoc-dot:#b794ff;
-    --we-bg:#2a3c3c;
-    --empty:#33203a;
+    --adhoc-soft:#d9c7ff;
+    --we-bg:#291a31;
+    --empty:#27162d;
   }
 }
-*{box-sizing:border-box;min-width:0}
-html{height:auto;background:#ffe4ec;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-@media (prefers-color-scheme:dark){html{background:#2a1630}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,-apple-system,sans-serif;overflow-x:hidden;overflow-x:clip}
-h1,h2,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
-.band{padding:clamp(20px,3.5vw,42px) max(4vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
 
-/* Header */
-header{background:linear-gradient(180deg,var(--hdr-top),var(--bg))}
-.top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px 20px;align-items:end}
+*{box-sizing:border-box;min-width:0}
+html{height:auto;background:#fff3f6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (prefers-color-scheme:dark){html{background:#221327}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 Nunito,system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+  overflow-x:clip;
+}
+h1,h2,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.12;letter-spacing:-.015em;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.band{padding:clamp(18px,2.8vw,32px) max(4vw,20px)}
+.wrap{max-width:1160px;margin:0 auto}
+
+/* Header — flat tonal surface + hairline divider (no gradients) */
+header.band{
+  background:var(--hdr-bg);
+  border-bottom:1px solid var(--line);
+  padding-top:clamp(16px,2.4vw,26px);
+  padding-bottom:clamp(16px,2.4vw,24px);
+}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:12px 20px;align-items:end}
 .top-head{grid-column:1;grid-row:1}
-.cds{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:10px}
-.bun{grid-column:2;grid-row:1 / span 2;align-self:end;width:220px;height:190px;display:block}
-h1{font-size:clamp(28px,5vw,50px);font-weight:800;text-wrap:balance}
-.sub{color:var(--soft);margin:6px 0 4px;font-weight:700;text-wrap:pretty}
+.cds{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bun{grid-column:2;grid-row:1 / span 2;align-self:end;width:176px;height:152px;display:block}
+
+h1{font-size:clamp(24px,2.6vw,30px);font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);margin:4px 0 0;font-size:14px;font-weight:700;text-wrap:pretty}
+
 .cd{
+  position:relative;
   background:var(--card);
-  border:2px solid var(--line);
-  border-radius:18px;
-  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:var(--r-ctrl);
+  padding:10px 12px 10px 15px;
   display:grid;
   gap:2px;
   text-align:left;
@@ -82,47 +122,66 @@ h1{font-size:clamp(28px,5vw,50px);font-weight:800;text-wrap:balance}
   cursor:pointer;
   -webkit-appearance:none;
   appearance:none;
-  transition-property:transform,border-color;
-  transition-duration:150ms;
-  transition-timing-function:ease-out;
+  transition:transform var(--t-press) var(--ease-out), border-color var(--t-hover) ease, background-color var(--t-hover) ease;
 }
-.cd:hover{border-color:var(--pink);transform:translateY(-2px)}
+.cd::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  bottom:8px;
+  width:3px;
+  border-radius:0 999px 999px 0;
+  background:var(--important-dot);
+}
+.cd.done::before{background:var(--line-strong)}
 .cd:active{transform:scale(.97)}
-.cd b{font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1.05;color:var(--dl);white-space:nowrap;font-variant-numeric:tabular-nums}
-.cd span{font-size:14px;color:var(--ink);font-weight:800}
-.cd small{font-size:12.5px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.cd b{font-family:"Baloo 2",sans-serif;font-size:21px;line-height:1.05;color:var(--dl);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd span{font-size:13.5px;color:var(--ink);font-weight:800;line-height:1.25}
+.cd small{font-size:12px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.cd.done{opacity:.68}
 .cd.done b{color:var(--soft);text-decoration:line-through}
+.cd.is-selected{border-color:var(--pink);background:var(--pink-tint)}
 
-/* Week bar & Sticker strip */
+/* Main workspace */
+main.band{padding-top:20px;padding-bottom:36px}
 .weekbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.week-title{font-family:"Baloo 2",sans-serif;font-size:clamp(20px,2.8vw,26px);font-weight:800;font-variant-numeric:tabular-nums}
+.week-title{font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .week-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .wbtn{
-  min-height:40px;
+  min-height:38px;
   padding:6px 14px;
-  border-radius:14px;
-  border:2px solid var(--line);
+  border-radius:var(--r-ctrl);
+  border:1px solid var(--line-strong);
   background:var(--card);
   color:var(--ink);
-  font:800 14px Nunito,system-ui,sans-serif;
+  font:800 13.5px Nunito,system-ui,sans-serif;
   cursor:pointer;
   -webkit-appearance:none;
   appearance:none;
-  transition-property:transform,border-color,background-color;
-  transition-duration:150ms;
-  transition-timing-function:ease-out;
+  transition:transform var(--t-press) var(--ease-out), border-color var(--t-hover) ease, background-color var(--t-hover) ease;
 }
-.wbtn:hover{border-color:var(--pink)}
 .wbtn:active{transform:scale(.96)}
-.wbtn.today-btn{background:var(--pink);border-color:var(--pink);color:#fff}
+.wbtn.today-btn{background:var(--pink);border-color:var(--pink);color:var(--on-pink)}
 
-.strip{display:grid;grid-template-columns:repeat(7,minmax(72px,1fr));gap:10px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:thin}
+/* Day sticker strip */
+.strip{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(72px,1fr));
+  gap:10px;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x mandatory;
+  padding:6px 2px 14px;
+  scrollbar-width:thin;
+}
 .st{
   scroll-snap-align:start;
   min-width:72px;
-  height:88px;
-  border-radius:20px;
-  border:2px solid var(--line);
+  height:82px;
+  border-radius:var(--r-panel);
+  border:1px solid var(--line);
   background:var(--card);
   color:var(--ink);
   font:inherit;
@@ -133,86 +192,144 @@ h1{font-size:clamp(28px,5vw,50px);font-weight:800;text-wrap:balance}
   place-items:center;
   padding:6px 4px;
   position:relative;
-  transition-property:transform,background-color,border-color;
-  transition-duration:160ms;
-  transition-timing-function:ease-out;
+  transition:transform var(--t-ui) var(--ease-out), background-color var(--t-hover) ease, border-color var(--t-hover) ease;
 }
-.st:hover{border-color:var(--pink)}
-.st small{font-size:13px;color:var(--soft);font-weight:800}
-.st .big{font-size:28px;font-variant-numeric:tabular-nums}
+.st:active{transform:scale(.96)}
+.st small{font-size:12.5px;color:var(--soft);font-weight:800}
+.st .big{font-size:26px;font-variant-numeric:tabular-nums}
 .st.we{background:var(--we-bg)}
-.st.today{box-shadow:inset 0 0 0 2px var(--pink)}
-.st.on{background:var(--pink);border-color:var(--pink);color:#fff;transform:rotate(-3deg)}
-.st.on small{color:#fff}
+.st.today{border:2px solid var(--pink)}
+.st.on{background:var(--pink);border-color:var(--pink);color:var(--on-pink);transform:rotate(-2.5deg)}
+.st.on small{color:var(--on-pink)}
 .st.jan{border-style:dashed}
-.st:focus-visible,.ck:focus-visible,.nav:focus-visible,.wbtn:focus-visible,.cd:focus-visible,.imp-item:focus-visible,.rs:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.st:focus-visible,.ck:focus-visible,.nav:focus-visible,.wbtn:focus-visible,.cd:focus-visible,.imp-item:focus-visible,.rs:focus-visible{
+  outline:2.5px solid var(--ink);
+  outline-offset:2px;
+}
 
 .dots{display:flex;gap:5px;height:8px;align-items:center}
-.dots i{width:8px;height:8px;border-radius:50%;display:block}
+.dots i{width:7px;height:7px;border-radius:50%;display:block}
 .dots i.d-normal{background:var(--normal-dot)}
 .dots i.d-important{background:var(--important-dot)}
 .dots i.d-adhoc{background:var(--adhoc-dot)}
-.st.on .dots i{box-shadow:0 0 0 1.5px #fff}
+.st.on .dots i{outline:1.5px solid var(--on-pink)}
 
 .full::after{
   content:"";
   position:absolute;
-  top:-6px;
-  right:-6px;
-  width:22px;
-  height:22px;
+  top:6px;
+  right:6px;
+  width:18px;
+  height:18px;
   border-radius:50%;
-  background:#3cc48a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;
-  border:2px solid var(--bg);
+  background:var(--ok-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;
 }
 
-/* Main grid */
-.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
-.day{background:var(--card);border-radius:28px;padding:clamp(16px,2.4vw,26px);border:2px solid var(--line)}
-.navs{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+/* Main 2-column balanced workspace */
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.col-main,.col-side{display:flex;flex-direction:column;gap:18px}
+.box,.day{
+  background:var(--card);
+  border-radius:var(--r-panel);
+  padding:20px;
+  border:1px solid var(--line);
+}
+.day{flex:1}
+.col-side .box-imp{flex:1}
+.box h2{font-size:20px;margin-bottom:12px;text-wrap:balance}
+
+/* Day panel */
+.navs{display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .nav{
-  width:44px;
-  height:44px;
+  width:40px;
+  height:40px;
   flex:none;
-  border-radius:50%;
-  border:2px solid var(--line);
+  border-radius:999px;
+  border:1px solid var(--line-strong);
   background:var(--card);
   color:var(--ink);
-  font:800 20px Nunito,system-ui,sans-serif;
+  font:800 18px Nunito,system-ui,sans-serif;
   cursor:pointer;
   -webkit-appearance:none;
   appearance:none;
-  transition-property:transform,border-color;
-  transition-duration:150ms;
-  transition-timing-function:ease-out;
+  transition:transform var(--t-press) var(--ease-out), border-color var(--t-hover) ease, background-color var(--t-hover) ease;
 }
-.nav:hover{border-color:var(--pink)}
 .nav:active{transform:scale(.94)}
-.navs h2{font-size:clamp(22px,3.4vw,34px);flex:1;text-wrap:balance}
+.navs h2{font-size:clamp(20px,2.4vw,24px);flex:1;text-wrap:balance}
 
-.dl{background:var(--dl);color:#fff;font-weight:800;border-radius:14px;padding:8px 14px;margin-bottom:12px;display:inline-block}
+.dl{
+  background:var(--dl);
+  color:#fff;
+  font-weight:800;
+  font-size:13.5px;
+  border-radius:var(--r-ctrl);
+  padding:8px 12px;
+  margin-bottom:12px;
+  display:inline-block;
+}
 .dl:empty{display:none}
 
 ol{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:7.4em minmax(0,1fr) 44px;gap:12px;align-items:center;padding:11px 0;border-top:2px dashed var(--line)}
-li:first-child{border-top:0}
-.t{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.a{border-radius:16px;padding:10px 14px;background:var(--empty);text-wrap:pretty}
+li{
+  display:grid;
+  grid-template-columns:7.2em minmax(0,1fr) 40px;
+  gap:12px;
+  align-items:center;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+}
+li:first-child{border-top:0;padding-top:2px}
+li:last-child{padding-bottom:2px}
+.t{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.a{
+  position:relative;
+  border-radius:var(--r-ctrl);
+  padding:10px 14px 10px 17px;
+  background:var(--empty);
+  text-wrap:pretty;
+  transition:opacity var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out);
+}
+.a::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  bottom:8px;
+  width:3px;
+  border-radius:0 999px 999px 0;
+  background:var(--line-strong);
+}
 .a.k-normal{background:var(--normal)}
-.a.k-important{background:var(--important);box-shadow:inset 0 0 0 3px var(--dl)}
+.a.k-normal::before{background:var(--normal-dot)}
+.a.k-important{background:var(--important)}
+.a.k-important::before{background:var(--important-dot)}
 .a.k-adhoc{background:var(--adhoc)}
-.a em{font-style:normal;font-size:13px;font-weight:800;color:var(--soft);display:block;margin-bottom:2px}
+.a.k-adhoc::before{background:var(--adhoc-dot)}
+.a em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--soft);display:block;margin-bottom:2px}
+.a.k-normal em{color:var(--normal-soft)}
 .a.k-important em{color:var(--important-soft)}
-.a strong{font-weight:800;display:block;font-size:16px}
+.a.k-adhoc em{color:var(--adhoc-soft)}
+.a strong{font-weight:800;display:block;font-size:15.5px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pill{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.pill{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--ink);
+}
 
-li.ok .a{opacity:.55;text-decoration:line-through}
+li.ok .a{opacity:.52}
+li.ok .a strong{text-decoration:line-through}
+
 .ck{
-  width:42px;
-  height:42px;
-  border-radius:14px;
-  border:2px solid var(--line);
+  width:40px;
+  height:40px;
+  border-radius:var(--r-ctrl);
+  border:1px solid var(--line-strong);
   background:var(--card);
   cursor:pointer;
   -webkit-appearance:none;
@@ -220,46 +337,48 @@ li.ok .a{opacity:.55;text-decoration:line-through}
   display:grid;
   place-items:center;
   padding:0;
-  transition-property:transform,background-color,border-color;
-  transition-duration:150ms;
-  transition-timing-function:ease-out;
+  transition:transform var(--t-press) var(--ease-out), background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out);
 }
-.ck:hover{border-color:var(--pink)}
-.ck:active{transform:scale(.94)}
-.ck svg{width:22px;height:22px;opacity:0}
-li.ok .ck{background:#3cc48a;border-color:#3cc48a}
-li.ok .ck svg{opacity:1}
+.ck:active{transform:scale(.92)}
+.ck svg{width:20px;height:20px}
+.ck path{
+  stroke-dasharray:24;
+  stroke-dashoffset:24;
+  transition:stroke-dashoffset 240ms var(--ease-out);
+}
+li.ok .ck{background:var(--ok-green);border-color:var(--ok-green)}
+li.ok .ck path{stroke-dashoffset:0}
 .now .t{color:var(--pink)}
 
 .empty-day{
   background:var(--empty);
-  border-radius:18px;
-  padding:22px 18px;
+  border-radius:var(--r-ctrl);
+  padding:20px 16px;
   text-align:center;
   color:var(--soft);
   font-weight:700;
+  font-size:14.5px;
 }
 
-/* Right sidebar */
-.side{display:grid;gap:18px}
-.box{background:var(--card);border-radius:28px;padding:20px;border:2px solid var(--line)}
-.box h2{font-size:24px;margin-bottom:10px;text-wrap:balance}
-
+/* Progress ring */
 .ring{display:flex;gap:16px;align-items:center}
-.ring svg{width:108px;height:108px;flex:none}
-.ring .big{font-size:38px;color:var(--pink);font-variant-numeric:tabular-nums}
+.ring svg{width:96px;height:96px;flex:none;transition:transform 360ms var(--ease-out)}
+.ring.is-complete svg{transform:scale(1.04)}
+.ring .ring-prog{transition:stroke-dasharray 520ms var(--ease-expo)}
+.ring .big{font-size:34px;color:var(--pink);font-variant-numeric:tabular-nums}
 
 /* Always-visible Important Events box */
-.imp-list{display:grid;gap:10px}
+.imp-list{display:grid;gap:8px}
 .imp-item{
+  position:relative;
   width:100%;
   text-align:left;
   font:inherit;
   color:var(--ink);
   background:var(--important);
-  border:2px solid var(--dl);
-  border-radius:16px;
-  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:var(--r-ctrl);
+  padding:9px 11px 9px 14px;
   cursor:pointer;
   -webkit-appearance:none;
   appearance:none;
@@ -267,76 +386,146 @@ li.ok .ck svg{opacity:1}
   grid-template-columns:auto minmax(0,1fr) auto;
   gap:10px;
   align-items:center;
-  transition-property:transform,box-shadow;
-  transition-duration:150ms;
-  transition-timing-function:ease-out;
+  transition:transform var(--t-press) var(--ease-out), border-color var(--t-hover) ease, background-color var(--t-hover) ease;
 }
-.imp-item:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,79,126,.18)}
+.imp-item::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  bottom:8px;
+  width:3px;
+  border-radius:0 999px 999px 0;
+  background:var(--important-dot);
+}
 .imp-item:active{transform:scale(.98)}
-.imp-item.passed{opacity:.6;border-style:dashed}
-.imp-item.active-day{box-shadow:0 0 0 3px var(--pink)}
+.imp-item.passed{opacity:.58;border-style:dashed}
+.imp-item.active-day{border-color:var(--pink);border-width:1.5px}
 .imp-date{
   background:var(--card);
-  border:2px solid var(--line);
-  border-radius:12px;
+  border:1px solid var(--line);
+  border-radius:var(--r-ctrl);
   padding:4px 8px;
   text-align:center;
-  min-width:54px;
+  min-width:52px;
   font-variant-numeric:tabular-nums;
 }
-.imp-date b{display:block;font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1;color:var(--dl)}
-.imp-date small{display:block;font-size:11.5px;font-weight:800;color:var(--soft)}
-.imp-info strong{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
-.imp-info span{display:block;font-size:12.5px;font-weight:700;color:var(--important-sub);font-variant-numeric:tabular-nums}
+.imp-date b{display:block;font-family:"Baloo 2",sans-serif;font-size:17px;line-height:1.1;color:var(--dl)}
+.imp-date small{display:block;font-size:11px;font-weight:800;color:var(--soft)}
+.imp-info strong{display:block;font-size:14px;font-weight:800;line-height:1.25}
+.imp-info span{display:block;font-size:12px;font-weight:700;color:var(--important-soft);font-variant-numeric:tabular-nums}
 .imp-cd{
   font-size:12px;
   font-weight:800;
   white-space:nowrap;
   background:var(--card);
-  border:1.5px solid var(--line);
+  border:1px solid var(--line);
   border-radius:999px;
-  padding:4px 9px;
+  padding:3px 9px;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
 }
 
-/* Bars & legend */
-.bars div{margin:10px 0}
-.bars p{margin:0 0 4px;display:flex;justify-content:space-between;font-weight:800;font-size:14.5px}
+/* Weekly stats bars & legend */
+.bars{display:grid;gap:10px}
+.bars p{margin:0 0 4px;display:flex;justify-content:space-between;font-weight:800;font-size:14px}
 .bars p span{white-space:nowrap;color:var(--soft);font-variant-numeric:tabular-nums}
-.bar{height:14px;border-radius:9px;background:var(--empty);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:9px;transition-property:width;transition-duration:200ms;transition-timing-function:ease-out}
-.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;font-weight:800;color:var(--soft);margin-top:14px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px}
-.note{font-size:13.5px;color:var(--soft);margin:10px 0 0;font-weight:600}
-button.rs{margin-top:10px;border:2px solid var(--line);background:transparent;color:var(--soft);border-radius:12px;padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer;min-height:44px;-webkit-appearance:none;appearance:none}
-button.rs:hover{border-color:var(--pink);color:var(--ink)}
-
-@media(prefers-reduced-motion:no-preference){
-  .ear{transform-origin:50% 100%;animation:wig 4s ease-in-out infinite}
+.bar{height:10px;border-radius:999px;background:var(--empty);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;transition:width 480ms var(--ease-expo)}
+.stats-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;font-weight:800;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1.5px;margin-right:5px}
+.note{font-size:12.5px;color:var(--soft);margin:8px 0 0;font-weight:600}
+button.rs{
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:var(--soft);
+  border-radius:var(--r-ctrl);
+  padding:7px 12px;
+  font:800 13px Nunito,system-ui,sans-serif;
+  cursor:pointer;
+  min-height:38px;
+  -webkit-appearance:none;
+  appearance:none;
+  transition:transform var(--t-press) var(--ease-out), border-color var(--t-hover) ease, color var(--t-hover) ease;
 }
-@keyframes wig{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-8deg)}}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+button.rs:active{transform:scale(.96)}
+
+/* Hover states strictly for fine pointers (never sticky on touch) */
+@media (hover:hover) and (pointer:fine){
+  .cd:hover{border-color:var(--pink);transform:translateY(-2px)}
+  .wbtn:hover{border-color:var(--pink)}
+  .wbtn.today-btn:hover{opacity:.92}
+  .st:hover{border-color:var(--pink);transform:translateY(-2px)}
+  .st.on:hover{transform:rotate(-2.5deg) translateY(-2px)}
+  .nav:hover{border-color:var(--pink)}
+  .ck:hover{border-color:var(--pink)}
+  .imp-item:hover{border-color:var(--pink);transform:translateY(-1px)}
+  button.rs:hover{border-color:var(--pink);color:var(--ink)}
+}
+
+/* Motion layer — choreography under reduced-motion guard */
+@media (prefers-reduced-motion:no-preference){
+  .ear{transform-origin:50% 100%;animation:wig 4.2s ease-in-out infinite}
+  .zzz1{animation:zfloat 3.2s ease-in-out infinite}
+  .zzz2{animation:zfloat 3.2s ease-in-out .6s infinite}
+  .bun-body{transform-origin:50% 100%;animation:breathe 4.2s ease-in-out infinite}
+
+  .js .anim-enter .top-head,
+  .js .anim-enter .bun,
+  .js .anim-enter .cd,
+  .js .anim-enter .weekbar,
+  .js .anim-enter .day,
+  .js .anim-enter .box{
+    animation:panel-in 560ms var(--ease-expo) backwards;
+    animation-delay:var(--d, 0ms);
+  }
+  .js #list li.row-in{
+    animation:row-in 340ms var(--ease-out) backwards;
+    animation-delay:calc(var(--i, 0) * 45ms);
+  }
+}
+@keyframes wig{0%,88%,100%{transform:rotate(0)}93%{transform:rotate(-8deg)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes zfloat{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes panel-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes row-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Tablet & Mobile breakpoints */
+@media(max-width:960px){
+  .cds{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .col-main,.col-side{display:contents}
+  .day{order:1}
+  .box-ring{order:2}
+  .box-imp{order:3}
+  .box-stats{order:4}
+}
 @media(max-width:600px){
-  .band{padding:14px 14px}
-  .top{grid-template-columns:minmax(0,1fr) 88px;gap:10px;align-items:center}
+  .band{padding:14px 18px}
+  header.band{padding:14px 18px}
+  main.band{padding-top:14px;padding-bottom:28px}
+  .top{grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center}
   .top-head{grid-column:1;grid-row:1}
-  .bun{grid-column:2;grid-row:1;width:88px;height:76px;align-self:center}
-  .sub{font-size:13.5px;margin:4px 0 0}
-  .cds{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .cd{padding:8px 10px;border-radius:14px;gap:1px}
+  .bun{grid-column:2;grid-row:1;width:84px;height:74px;align-self:center}
+  h1{font-size:24px}
+  .sub{font-size:13px;margin:4px 0 0}
+  .cds{grid-column:1 / -1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cd{padding:8px 10px;gap:1px}
   .cd b{font-size:18px}
-  .cd span{font-size:13px;line-height:1.2}
-  .cd small{font-size:11px;line-height:1.25}
+  .cd span{font-size:12.5px;line-height:1.2}
+  .cd small{font-size:11px;line-height:1.2}
   .weekbar{gap:6px;margin-bottom:6px}
   .week-title{font-size:18px}
-  .wbtn{min-height:40px;padding:4px 10px;font-size:13px;border-radius:12px}
+  .wbtn{min-height:40px;padding:5px 11px;font-size:13px}
   .strip{gap:8px;padding:4px 2px 10px}
-  .st{min-width:60px;height:74px;border-radius:16px}
-  .st .big{font-size:24px}
-  .day{padding:14px;border-radius:22px}
-  li{grid-template-columns:5.6em minmax(0,1fr) 44px;gap:8px}
-  .t{font-size:16px}
+  .st{min-width:60px;height:72px}
+  .st .big{font-size:23px}
+  .day,.box{padding:14px 16px}
+  li{grid-template-columns:5.6em minmax(0,1fr) 40px;gap:8px}
+  .t{font-size:15.5px}
   .imp-item{grid-template-columns:auto minmax(0,1fr)}
   .imp-cd{grid-column:2;justify-self:start}
 }
@@ -345,29 +534,32 @@ button.rs:hover{border-color:var(--pink);color:var(--ink)}
 <body>
 <header class="band"><div class="wrap">
  <div class="top">
-  <div class="top-head">
+  <div class="top-head" style="--d:0ms">
    <h1 id="pageTitle">Lịch cá nhân &amp; Mùa thi</h1>
    <p class="sub" id="pageSub"></p>
   </div>
   <div class="cds" id="cds"></div>
-  <svg class="bun" viewBox="0 0 220 190" aria-hidden="true">
+  <svg class="bun" style="--d:90ms" viewBox="0 0 220 190" aria-hidden="true">
    <ellipse cx="112" cy="176" rx="84" ry="10" fill="var(--line)"/>
-   <path d="M30 150a40 40 0 0 1 40-40 52 52 0 0 1 96 6 34 34 0 0 1 22 34z" fill="var(--card)"/>
-   <g class="ear"><ellipse cx="92" cy="46" rx="13" ry="36" fill="#fff" stroke="var(--ink)" stroke-width="3" transform="rotate(-12 92 46)"/><ellipse cx="92" cy="50" rx="6" ry="24" fill="#ffb3cb" transform="rotate(-12 92 50)"/></g>
-   <ellipse cx="128" cy="44" rx="13" ry="36" fill="#fff" stroke="var(--ink)" stroke-width="3" transform="rotate(14 128 44)"/><ellipse cx="128" cy="48" rx="6" ry="24" fill="#ffb3cb" transform="rotate(14 128 48)"/>
-   <ellipse cx="110" cy="112" rx="52" ry="44" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
-   <path d="M86 106q7 6 14 0M120 106q7 6 14 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-   <ellipse cx="80" cy="122" rx="9" ry="6" fill="#ffb3cb"/><ellipse cx="140" cy="122" rx="9" ry="6" fill="#ffb3cb"/>
-   <path d="M104 120q6 6 12 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-   <rect x="126" y="128" width="58" height="40" rx="8" fill="var(--pink)" transform="rotate(8 155 148)"/>
-   <path d="M138 142h34M138 152h22" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(8 155 148)"/>
-   <text x="186" y="40" font-family="Baloo 2,sans-serif" font-size="22" font-weight="800" fill="var(--pink)">z</text><text x="198" y="22" font-family="Baloo 2,sans-serif" font-size="16" font-weight="800" fill="var(--pink)">z</text>
+   <g class="bun-body">
+    <path d="M30 150a40 40 0 0 1 40-40 52 52 0 0 1 96 6 34 34 0 0 1 22 34z" fill="var(--card)" stroke="var(--line-strong)" stroke-width="2"/>
+    <g class="ear"><ellipse cx="92" cy="46" rx="13" ry="36" fill="#fff" stroke="#361933" stroke-width="3" transform="rotate(-12 92 46)"/><ellipse cx="92" cy="50" rx="6" ry="24" fill="#ffb3cb" transform="rotate(-12 92 50)"/></g>
+    <ellipse cx="128" cy="44" rx="13" ry="36" fill="#fff" stroke="#361933" stroke-width="3" transform="rotate(14 128 44)"/><ellipse cx="128" cy="48" rx="6" ry="24" fill="#ffb3cb" transform="rotate(14 128 48)"/>
+    <ellipse cx="110" cy="112" rx="52" ry="44" fill="#fff" stroke="#361933" stroke-width="3"/>
+    <path d="M86 106q7 6 14 0M120 106q7 6 14 0" fill="none" stroke="#361933" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="80" cy="122" rx="9" ry="6" fill="#ffb3cb"/><ellipse cx="140" cy="122" rx="9" ry="6" fill="#ffb3cb"/>
+    <path d="M104 120q6 6 12 0" fill="none" stroke="#361933" stroke-width="3" stroke-linecap="round"/>
+    <rect x="126" y="128" width="58" height="40" rx="8" fill="var(--pink)" transform="rotate(8 155 148)"/>
+    <path d="M138 142h34M138 152h22" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(8 155 148)"/>
+   </g>
+   <text class="zzz1" x="184" y="42" font-family="Baloo 2,sans-serif" font-size="22" font-weight="800" fill="var(--pink)">z</text>
+   <text class="zzz2" x="198" y="23" font-family="Baloo 2,sans-serif" font-size="16" font-weight="800" fill="var(--pink)">z</text>
   </svg>
  </div>
 </div></header>
 
-<main class="band" style="padding-top:8px"><div class="wrap">
- <div class="weekbar">
+<main class="band"><div class="wrap">
+ <div class="weekbar" style="--d:140ms">
   <div class="week-title" id="weekTitle"></div>
   <div class="week-btns">
    <button class="wbtn" id="prevWeek" aria-label="Tuần trước">‹ Tuần trước</button>
@@ -379,38 +571,42 @@ button.rs:hover{border-color:var(--pink);color:var(--ink)}
  <div class="strip" id="strip" role="tablist" aria-label="Chọn ngày trong tuần"></div>
 
  <div class="grid">
-  <section class="day" aria-live="polite">
-   <div class="navs">
-    <button class="nav" id="prevDay" aria-label="Ngày trước">‹</button>
-    <h2 id="dt"></h2>
-    <button class="nav" id="nextDay" aria-label="Ngày sau">›</button>
-   </div>
-   <div class="dl" id="dl"></div>
-   <ol id="list"></ol>
-  </section>
+  <div class="col-main">
+   <section class="day" style="--d:200ms" aria-live="polite">
+    <div class="navs">
+     <button class="nav" id="prevDay" aria-label="Ngày trước">‹</button>
+     <h2 id="dt"></h2>
+     <button class="nav" id="nextDay" aria-label="Ngày sau">›</button>
+    </div>
+    <div class="dl" id="dl"></div>
+    <ol id="list"></ol>
+   </section>
 
-  <aside class="side">
-   <div class="box">
-    <h2 id="ringTitle">Hôm nay xong bao nhiêu</h2>
-    <div class="ring" id="ring"></div>
-   </div>
-
-   <div class="box">
-    <h2>Lịch quan trọng</h2>
-    <div class="imp-list" id="impList"></div>
-   </div>
-
-   <div class="box">
+   <section class="box box-stats" style="--d:260ms">
     <h2 id="barsTitle">Thống kê tuần</h2>
     <div class="bars" id="bars"></div>
-    <div class="legend">
-     <span><i style="background:var(--normal);border:1.5px solid var(--normal-dot)"></i>Lịch thông thường</span>
-     <span><i style="background:var(--important);border:1.5px solid var(--important-dot)"></i>Lịch quan trọng</span>
-     <span><i style="background:var(--adhoc);border:1.5px solid var(--adhoc-dot)"></i>Lịch phát sinh</span>
+    <div class="stats-foot">
+     <div class="legend">
+      <span><i style="background:var(--normal);border:1px solid var(--normal-dot)"></i>Lịch thông thường</span>
+      <span><i style="background:var(--important);border:1px solid var(--important-dot)"></i>Lịch quan trọng</span>
+      <span><i style="background:var(--adhoc);border:1px solid var(--adhoc-dot)"></i>Lịch phát sinh</span>
+     </div>
+     <button class="rs" id="rs">Bỏ tick ngày đang xem</button>
     </div>
     <p class="note">Dấu tick chỉ lưu trên trình duyệt này.</p>
-    <button class="rs" id="rs">Bỏ tick ngày đang xem</button>
-   </div>
+   </section>
+  </div>
+
+  <aside class="col-side">
+   <section class="box box-ring" style="--d:220ms">
+    <h2 id="ringTitle">Hôm nay xong bao nhiêu</h2>
+    <div class="ring" id="ring"></div>
+   </section>
+
+   <section class="box box-imp" style="--d:280ms">
+    <h2>Lịch quan trọng</h2>
+    <div class="imp-list" id="impList"></div>
+   </section>
   </aside>
  </div>
 </div></main>
@@ -498,6 +694,7 @@ window.SCHEDULE_DATA = {
   var todayISO = toISO(now);
   var selectedISO = todayISO;
   var weekStart = mondayOf(fromISO(selectedISO));
+  var firstPaint = true;
 
   function resolveStart(item) {
     if (item.start) return item.start;
@@ -588,27 +785,30 @@ window.SCHEDULE_DATA = {
   }
 
   function selectDate(iso) {
+    var changedDay = selectedISO !== iso;
     selectedISO = iso;
     weekStart = mondayOf(fromISO(iso));
-    renderAll();
+    renderAll(changedDay);
   }
 
   function renderHeader() {
     document.getElementById("pageTitle").textContent = DATA.title;
     var weekEnd = addDays(weekStart, 6);
     document.getElementById("pageSub").textContent =
-      "Hiển thị theo tuần (" + fmtFullDate(weekStart) + " – " + fmtFullDate(weekEnd) + ") · 3 loại lịch: Thông thường · Quan trọng · Phát sinh";
+      "Theo tuần (" + fmtFullDate(weekStart) + " – " + fmtFullDate(weekEnd) + ") · Thông thường · Quan trọng · Phát sinh";
 
     var sortedImp = DATA.importantEvents.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
-    document.getElementById("cds").innerHTML = sortedImp.map(function (ev) {
+    document.getElementById("cds").innerHTML = sortedImp.map(function (ev, idx) {
       var d = fromISO(ev.date);
       var start = resolveStart(ev);
       var k = diffDays(ev.date, todayISO);
       var sub = fmtFullDate(d) + " · " + esc(start) + (ev.room ? " · " + esc(ev.room) : "");
+      var delay = 60 + idx * 45;
+      var activeCls = ev.date === selectedISO ? " is-selected" : "";
       if (k < 0) {
-        return '<button class="cd done" data-jump="' + esc(ev.date) + '"><b>Xong</b><span>' + esc(ev.title) + "</span><small>" + sub + "</small></button>";
+        return '<button class="cd done' + activeCls + '" style="--d:' + delay + 'ms" data-jump="' + esc(ev.date) + '"><b>Xong</b><span>' + esc(ev.title) + "</span><small>" + sub + "</small></button>";
       }
-      return '<button class="cd" data-jump="' + esc(ev.date) + '"><b>' + (k === 0 ? "Hôm nay" : k + " ngày") + "</b><span>" + esc(ev.title) + "</span><small>" + sub + "</small></button>";
+      return '<button class="cd' + activeCls + '" style="--d:' + delay + 'ms" data-jump="' + esc(ev.date) + '"><b>' + (k === 0 ? "Hôm nay" : k + " ngày") + "</b><span>" + esc(ev.title) + "</span><small>" + sub + "</small></button>";
     }).join("");
   }
 
@@ -641,7 +841,7 @@ window.SCHEDULE_DATA = {
     }).join("");
   }
 
-  function renderDay(events) {
+  function renderDay(events, animateRows) {
     var d = fromISO(selectedISO);
     var wdName = WEEKDAYS[d.getDay()];
     document.getElementById("dt").textContent = wdName + ", " + fmtFullDate(d) + (selectedISO === todayISO ? " · hôm nay" : "");
@@ -659,7 +859,8 @@ window.SCHEDULE_DATA = {
       return;
     }
 
-    listEl.innerHTML = events.map(function (ev) {
+    var rowCls = animateRows ? "row-in" : "";
+    listEl.innerHTML = events.map(function (ev, idx) {
       var isNow = ev.end ? (nowMins >= mins(ev.start) && nowMins < mins(ev.end)) : false;
       var isOk = !!done[ev.key];
       var dur = formatDuration(ev.start, ev.end);
@@ -669,8 +870,9 @@ window.SCHEDULE_DATA = {
       var metaHtml = (ev.room || hasExtraTag)
         ? '<div class="meta">' + (hasExtraTag ? '<span class="pill">' + esc(ev.tag) + "</span>" : "") + (ev.room ? '<span class="pill">Phòng ' + esc(ev.room) + "</span>" : "") + "</div>"
         : "";
+      var liClasses = [isOk ? "ok" : "", isNow ? "now" : "", rowCls].filter(Boolean).join(" ");
 
-      return '<li class="' + (isOk ? "ok" : "") + (isNow ? " now" : "") + '">' +
+      return '<li class="' + liClasses + '" style="--i:' + idx + '">' +
         '<span class="t">' + esc(timeLabel) + "</span>" +
         '<div class="a k-' + ev.type + '">' +
           "<em>" + esc(typeLabel) + (dur ? " · " + esc(dur) : "") + (isNow ? " · đang diễn ra" : "") + "</em>" +
@@ -678,7 +880,7 @@ window.SCHEDULE_DATA = {
           metaHtml +
         "</div>" +
         '<button class="ck" data-k="' + esc(ev.key) + '" aria-label="Đánh dấu xong ' + esc(ev.title) + '" aria-pressed="' + isOk + '">' +
-          '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         "</button>" +
       "</li>";
     }).join("");
@@ -700,15 +902,30 @@ window.SCHEDULE_DATA = {
     else if (ratio === 1) msg = "Xong hết rồi, giỏi quá!";
     else if (ratio >= 0.5) msg = "Đã quá nửa, cố lên!";
 
-    document.getElementById("ring").innerHTML =
-      '<svg viewBox="0 0 110 110">' +
-        '<circle cx="55" cy="55" r="44" fill="none" stroke="var(--empty)" stroke-width="14"/>' +
-        '<circle cx="55" cy="55" r="44" fill="none" stroke="var(--pink)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + (C * ratio) + " " + C + '" transform="rotate(-90 55 55)"/>' +
-      "</svg>" +
-      "<div>" +
-        '<div class="big">' + completed + "/" + total + "</div>" +
-        '<div style="color:var(--soft);font-weight:800">' + msg + "</div>" +
-      "</div>";
+    var ringEl = document.getElementById("ring");
+    var prog = ringEl.querySelector(".ring-prog");
+    if (!prog) {
+      ringEl.innerHTML =
+        '<svg viewBox="0 0 110 110">' +
+          '<circle cx="55" cy="55" r="44" fill="none" stroke="var(--empty)" stroke-width="13"/>' +
+          '<circle class="ring-prog" cx="55" cy="55" r="44" fill="none" stroke="var(--pink)" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 ' + C + '" transform="rotate(-90 55 55)"/>' +
+        "</svg>" +
+        "<div>" +
+          '<div class="big" id="ringCount"></div>' +
+          '<div id="ringMsg" style="color:var(--soft);font-weight:800;font-size:14px"></div>' +
+        "</div>";
+      prog = ringEl.querySelector(".ring-prog");
+    }
+
+    var targetDash = (C * ratio) + " " + C;
+    if (firstPaint) {
+      requestAnimationFrame(function () { prog.style.strokeDasharray = targetDash; });
+    } else {
+      prog.style.strokeDasharray = targetDash;
+    }
+    ringEl.classList.toggle("is-complete", total > 0 && ratio === 1);
+    document.getElementById("ringCount").textContent = completed + "/" + total;
+    document.getElementById("ringMsg").textContent = msg;
   }
 
   function renderImportantAlways() {
@@ -752,14 +969,29 @@ window.SCHEDULE_DATA = {
     }
 
     var keys = ["normal", "important", "adhoc"];
-    document.getElementById("bars").innerHTML = keys.map(function (k) {
+    var barsEl = document.getElementById("bars");
+    if (!barsEl.querySelector("[data-bar]")) {
+      barsEl.innerHTML = keys.map(function (k) {
+        var s = stats[k];
+        return '<div data-bar="' + k + '"><p>' + esc(s.label) + '<span data-val="' + k + '"></span></p><div class="bar"><i data-fill="' + k + '" style="width:0%;background:' + s.color + '"></i></div></div>';
+      }).join("");
+    }
+
+    keys.forEach(function (k) {
       var s = stats[k];
       var pct = s.total ? (s.done / s.total) * 100 : 0;
-      return "<div><p>" + esc(s.label) + "<span>" + s.done + " / " + s.total + ' việc</span></p><div class="bar"><i style="width:' + pct + "%;background:" + s.color + '"></i></div></div>';
-    }).join("");
+      barsEl.querySelector('[data-val="' + k + '"]').textContent = s.done + " / " + s.total + " việc";
+      var fill = barsEl.querySelector('[data-fill="' + k + '"]');
+      if (firstPaint) {
+        requestAnimationFrame(function () { fill.style.width = pct + "%"; });
+      } else {
+        fill.style.width = pct + "%";
+      }
+    });
   }
 
-  function renderAll() {
+  function renderAll(animateRows) {
+    if (firstPaint) document.body.classList.add("anim-enter");
     var weekDays = getWeekDays();
     var currentDay = weekDays[0];
     for (var i = 0; i < weekDays.length; i++) {
@@ -767,10 +999,15 @@ window.SCHEDULE_DATA = {
     }
     renderHeader();
     renderStrip(weekDays);
-    renderDay(currentDay.events);
+    renderDay(currentDay.events, !!animateRows);
     renderRing(currentDay.events);
     renderImportantAlways();
     renderWeekBars(weekDays);
+
+    if (firstPaint) {
+      firstPaint = false;
+      setTimeout(function () { document.body.classList.remove("anim-enter"); }, 900);
+    }
   }
 
   document.getElementById("strip").addEventListener("click", function (e) {
@@ -786,7 +1023,7 @@ window.SCHEDULE_DATA = {
     if (done[k]) delete done[k];
     else done[k] = true;
     save();
-    renderAll();
+    renderAll(false);
   });
 
   document.addEventListener("click", function (e) {
@@ -805,7 +1042,7 @@ window.SCHEDULE_DATA = {
     var prefix = selectedISO + "|";
     Object.keys(done).forEach(function (k) { if (k.indexOf(prefix) === 0) delete done[k]; });
     save();
-    renderAll();
+    renderAll(false);
   };
 
   document.addEventListener("keydown", function (e) {
@@ -815,7 +1052,7 @@ window.SCHEDULE_DATA = {
   });
 
   try {
-    renderAll();
+    renderAll(true);
   } catch (err) {
     document.getElementById("list").innerHTML = '<div class="empty-day">Lỗi hiển thị lịch: ' + esc(err && err.message ? err.message : err) + "</div>";
   }
