@@ -20,7 +20,7 @@ Trang web lịch cá nhân tĩnh (1 file HTML duy nhất, không database), hi�
 
 Chỉnh sửa trực tiếp `window.SCHEDULE_DATA` trong `index.html`:
 
-1. **Thêm/sửa lịch thông thường lặp hàng tuần:** cập nhật mảng `recurringNormal` (`weekday` từ `1` = Thứ 2 đến `6` = Thứ 7, `0` = Chủ nhật; `until: "YYYY-MM-DD"` hoặc `null`).
+1. **Thêm/sửa lịch thông thường:** cập nhật `recurringNormal` cho lịch lặp hàng tuần (`weekday` từ `1` = Thứ 2 đến `6` = Thứ 7, `0` = Chủ nhật; `until: "YYYY-MM-DD"` hoặc `null`), hoặc thêm vào `normalEvents` cho lịch thông thường một lần theo ngày cụ thể (`date: "YYYY-MM-DD"`).
 2. **Thêm/sửa lịch quan trọng:** cập nhật mảng `importantEvents` (`date`, `shift` hoặc `start`, `title`, `room`, `tag`).
 3. **Thêm lịch phát sinh:** thêm object vào mảng `adhocEvents` theo mẫu comment có sẵn trong `index.html`.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff0f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#241529" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffb3cb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a2050" media="(prefers-color-scheme: dark)">
 <title>Lịch cá nhân &amp; Mùa thi</title>
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
   color-scheme:light dark;
   /* Light palette — high-contrast plum ink on soft strawberry blush */
   --bg:#fff3f6;
+  --hdr-top:#ffb3cb;
   --hdr-bg:#ffe8ef;
   --card:#ffffff;
   --ink:#361933;
@@ -52,6 +53,7 @@
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#221327;
+    --hdr-top:#4a2050;
     --hdr-bg:#2a1730;
     --card:#2d1a34;
     --ink:#faeaf1;
@@ -93,10 +95,9 @@ h1,h2,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.12;le
 .band{padding:clamp(18px,2.8vw,32px) max(4vw,20px)}
 .wrap{max-width:1160px;margin:0 auto}
 
-/* Header — flat tonal surface + hairline divider (no gradients) */
+/* Header — classic pastel gradient flowing into page ground */
 header.band{
-  background:var(--hdr-bg);
-  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--hdr-top),var(--bg));
   padding-top:clamp(16px,2.4vw,26px);
   padding-bottom:clamp(16px,2.4vw,24px);
 }
@@ -646,6 +647,11 @@ window.SCHEDULE_DATA = {
     { weekday: 6, start: "17:00", end: "19:00", title: "Dạy Quân", until: null }
   ],
 
+  // 1b. LỊCH THÔNG THƯỜNG (một lần theo ngày cụ thể, không lặp)
+  normalEvents: [
+    { date: "2026-12-17", start: "18:30", end: "20:30", title: "Dạy Linh, Minh, Ý" }
+  ],
+
   // 2. LỊCH QUAN TRỌNG (luôn hiển thị khu vực riêng dù chưa đến ngày)
   importantEvents: [
     { date: "2027-01-08", shift: 4, start: "15:00", end: null, title: "Thi Hệ thống phân tán", room: "D4-502", tag: "Thi · Kíp 4" },
@@ -656,7 +662,9 @@ window.SCHEDULE_DATA = {
 
   // 3. LỊCH PHÁT SINH (các việc đột xuất theo ngày cụ thể)
   // Mẫu: { date: "2026-12-19", start: "19:30", end: "21:00", title: "Họp nhóm", room: "Online", tag: "Phát sinh" }
-  adhocEvents: []
+  adhocEvents: [
+    { date: "2026-12-20", start: "10:00", end: null, title: "Đặt chỗ và bánh sinh nhật Huệ" }
+  ]
 };
 
 (function () {
@@ -721,7 +729,7 @@ window.SCHEDULE_DATA = {
     var dateObj = fromISO(dateISO);
     var wd = dateObj.getDay();
     var list = [];
-    var i, r, imp, ad, start;
+    var i, r, ne, imp, ad, start;
 
     for (i = 0; i < DATA.recurringNormal.length; i++) {
       r = DATA.recurringNormal[i];
@@ -738,6 +746,22 @@ window.SCHEDULE_DATA = {
         room: r.room || "",
         tag: r.tag || DATA.categories.normal.short
       });
+    }
+
+    if (Array.isArray(DATA.normalEvents)) {
+      for (i = 0; i < DATA.normalEvents.length; i++) {
+        ne = DATA.normalEvents[i];
+        if (ne.date !== dateISO) continue;
+        start = resolveStart(ne);
+        list.push({
+          type: "normal",
+          start: start,
+          end: ne.end || null,
+          title: ne.title,
+          room: ne.room || "",
+          tag: ne.tag || DATA.categories.normal.short
+        });
+      }
     }
 
     for (i = 0; i < DATA.importantEvents.length; i++) {
