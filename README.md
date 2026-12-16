@@ -1,0 +1,28 @@
+# Dalendar — Lịch cá nhân & Mùa thi
+
+Trang web lịch cá nhân tĩnh (không database), hiển thị theo từng tuần (Thứ 2 – Chủ nhật) với giao diện sticker planner tông hồng pastel và chú thỏ ngủ.
+
+## Tính năng chính
+
+- **3 loại lịch với 3 màu riêng biệt:**
+  - **Lịch thông thường** (Xanh trời): lặp lại hàng tuần, hỗ trợ ngày kết thúc (`until`) và danh sách ngày nghỉ ngoại lệ (`excludeDates`).
+  - **Lịch quan trọng** (Đỏ hồng + viền nổi bật): các mốc thi/sự kiện quan trọng, **luôn hiển thị** ở thẻ đếm ngược trên Header và khu vực **Lịch quan trọng** ở cột phải dù chưa đến ngày. Bấm vào từng mục sẽ nhảy thẳng đến tuần và ngày đó.
+  - **Lịch phát sinh** (Tím nhạt): các sự kiện đột xuất theo ngày cụ thể.
+- **Hiển thị theo tuần:** Tự mở vào tuần chứa ngày hôm nay; hỗ trợ chuyển tuần (`Tuần trước` / `Hôm nay` / `Tuần sau`), chuyển ngày (`‹` / `›` hoặc phím mũi tên `←` / `→`).
+- **Quy đổi Kíp học/thi:** Kíp 1 (`07:00`), Kíp 2 (`09:30`), Kíp 3 (`12:30`), Kíp 4 (`15:00`), Kíp 5 (`17:30`).
+- **Lưu dấu tick tại chỗ:** Lưu vào `localStorage` của trình duyệt theo khóa `ngày|loại|giờ|tên việc` nên không bị lệch khi thêm/sửa lịch.
+
+## Cấu trúc thư mục
+
+- `index.html`: Giao diện HTML/CSS/JS hoàn chỉnh (hỗ trợ tự động chế độ Sáng/Tối và màn hình điện thoại).
+- `schedule-data.js`: Nguồn dữ liệu duy nhất cho toàn bộ lịch (`recurringNormal`, `importantEvents`, `adhocEvents`, `shiftTimes`).
+
+## Cách cập nhật lịch
+
+Chỉnh sửa trực tiếp file `schedule-data.js`:
+
+1. **Thêm/sửa lịch thông thường lặp hàng tuần:** cập nhật mảng `recurringNormal` (`weekday` từ `1` = Thứ 2 đến `6` = Thứ 7, `0` = Chủ nhật; `until: "YYYY-MM-DD"` hoặc `null`).
+2. **Thêm/sửa lịch quan trọng:** cập nhật mảng `importantEvents` (`date`, `shift` hoặc `start`, `title`, `room`, `tag`).
+3. **Thêm lịch phát sinh:** thêm object vào mảng `adhocEvents` theo mẫu comment có sẵn trong `schedule-data.js`.
+
+Sau đó commit và push lên GitHub (`https://github.com/dav1dvu/dalendar.git`).

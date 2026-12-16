@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch cá nhân &amp; Mùa thi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffe4ec,#2a1630);
+  --card:light-dark(#ffffff,#3a2142);
+  --ink:light-dark(#3d1d3a,#fbe9f1);
+  --soft:light-dark(#8a5a7f,#d4b3c9);
+  --line:light-dark(#f5c6d6,#5a3561);
+  --pink:light-dark(#ff6f9f,#ff8fb6);
+  --dl:light-dark(#ff4f7e,#ff7aa0);
+  /* 3 màu riêng biệt cho 3 loại lịch */
+  --normal:light-dark(#cfe6ff,#24446b);
+  --normal-dot:light-dark(#4f9cf0,#7ab8ff);
+  --important:light-dark(#ffd1df,#6b223b);
+  --important-dot:light-dark(#ff4f7e,#ff7aa0);
+  --adhoc:light-dark(#e5d9ff,#422b66);
+  --adhoc-dot:light-dark(#8d5cf6,#b794ff);
+  --we-tint:light-dark(#e6f8ef,#24473b);
+  --empty:light-dark(#f7eef6,#33203a);
+}
+*{box-sizing:border-box;min-width:0}
+html{height:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,3.5vw,42px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* Header */
+header{background:linear-gradient(180deg,light-dark(#ffb3cb,#4a2050),var(--bg))}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:end}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 16px;font-weight:700;text-wrap:pretty}
+.cds{display:flex;flex-wrap:wrap;gap:10px}
+.cd{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:10px 14px;
+  display:grid;
+  gap:2px;
+  text-align:left;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition-property:transform,border-color;
+  transition-duration:150ms;
+  transition-timing-function:ease-out;
+}
+.cd:hover{border-color:var(--pink);transform:translateY(-2px)}
+.cd:active{transform:scale(.97)}
+.cd b{font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1.05;color:var(--dl);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd span{font-size:14px;color:var(--ink);font-weight:800}
+.cd small{font-size:12.5px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.cd.done b{color:var(--soft);text-decoration:line-through}
+.bun{width:220px;height:190px}
+
+/* Week bar & Sticker strip */
+.weekbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.week-title{font-family:"Baloo 2",sans-serif;font-size:clamp(20px,2.8vw,26px);font-weight:800;font-variant-numeric:tabular-nums}
+.week-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wbtn{
+  min-height:40px;
+  padding:6px 14px;
+  border-radius:14px;
+  border:2px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font:800 14px Nunito,sans-serif;
+  cursor:pointer;
+  transition-property:transform,border-color,background-color;
+  transition-duration:150ms;
+  transition-timing-function:ease-out;
+}
+.wbtn:hover{border-color:var(--pink)}
+.wbtn:active{transform:scale(.96)}
+.wbtn.today-btn{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.strip{display:grid;grid-template-columns:repeat(7,minmax(76px,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:thin}
+.st{
+  scroll-snap-align:start;
+  min-width:74px;
+  height:88px;
+  border-radius:20px;
+  border:2px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font:inherit;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  padding:6px 4px;
+  position:relative;
+  transition-property:transform,background-color,border-color;
+  transition-duration:160ms;
+  transition-timing-function:ease-out;
+}
+.st:hover{border-color:var(--pink)}
+.st small{font-size:13px;color:var(--soft);font-weight:800}
+.st .big{font-size:28px;font-variant-numeric:tabular-nums}
+.st.we{background:color-mix(in srgb,var(--we-tint) 60%,var(--card))}
+.st.today{box-shadow:inset 0 0 0 2px var(--pink)}
+.st.on{background:var(--pink);border-color:var(--pink);color:#fff;transform:rotate(-3deg)}
+.st.on small{color:#fff}
+.st.jan{border-style:dashed}
+.st:focus-visible,.ck:focus-visible,.nav:focus-visible,.wbtn:focus-visible,.cd:focus-visible,.imp-item:focus-visible,.rs:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+.dots{display:flex;gap:5px;height:8px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;display:block}
+.dots i.d-normal{background:var(--normal-dot)}
+.dots i.d-important{background:var(--important-dot)}
+.dots i.d-adhoc{background:var(--adhoc-dot)}
+.st.on .dots i{box-shadow:0 0 0 1.5px #fff}
+
+.full::after{
+  content:"";
+  position:absolute;
+  top:-6px;
+  right:-6px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#3cc48a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;
+  border:2px solid var(--bg);
+}
+
+/* Main grid */
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.day{background:var(--card);border-radius:28px;padding:clamp(16px,2.4vw,26px);border:2px solid var(--line)}
+.navs{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.nav{
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:50%;
+  border:2px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font:800 20px Nunito,sans-serif;
+  cursor:pointer;
+  transition-property:transform,border-color;
+  transition-duration:150ms;
+  transition-timing-function:ease-out;
+}
+.nav:hover{border-color:var(--pink)}
+.nav:active{transform:scale(.94)}
+.navs h2{font-size:clamp(24px,3.4vw,34px);flex:1;text-wrap:balance}
+
+.dl{background:var(--dl);color:#fff;font-weight:800;border-radius:14px;padding:8px 14px;margin-bottom:12px;display:inline-block}
+.dl:empty{display:none}
+
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:7.4em minmax(0,1fr) 44px;gap:12px;align-items:center;padding:11px 0;border-top:2px dashed var(--line)}
+li:first-child{border-top:0}
+.t{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.a{border-radius:16px;padding:10px 14px;background:var(--empty);text-wrap:pretty}
+.a.k-normal{background:var(--normal)}
+.a.k-important{background:var(--important);box-shadow:inset 0 0 0 3px var(--dl)}
+.a.k-adhoc{background:var(--adhoc)}
+.a em{font-style:normal;font-size:13px;font-weight:800;color:var(--soft);display:block;margin-bottom:2px}
+.a.k-important em{color:light-dark(#b01948,#ffd0df)}
+.a strong{font-weight:800;display:block;font-size:16px}
+.meta{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+
+li.ok .a{opacity:.55;text-decoration:line-through}
+.ck{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  border:2px solid var(--line);
+  background:var(--card);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  padding:0;
+  transition-property:transform,background-color,border-color;
+  transition-duration:150ms;
+  transition-timing-function:ease-out;
+}
+.ck:hover{border-color:var(--pink)}
+.ck:active{transform:scale(.94)}
+.ck svg{width:22px;height:22px;opacity:0}
+li.ok .ck{background:#3cc48a;border-color:#3cc48a}
+li.ok .ck svg{opacity:1}
+.now .t{color:var(--pink)}
+
+.empty-day{
+  background:var(--empty);
+  border-radius:18px;
+  padding:22px 18px;
+  text-align:center;
+  color:var(--soft);
+  font-weight:700;
+}
+
+/* Right sidebar */
+.side{display:grid;gap:18px}
+.box{background:var(--card);border-radius:28px;padding:20px;border:2px solid var(--line)}
+.box h2{font-size:24px;margin-bottom:10px;text-wrap:balance}
+
+.ring{display:flex;gap:16px;align-items:center}
+.ring svg{width:108px;height:108px;flex:none}
+.ring .big{font-size:38px;color:var(--pink);font-variant-numeric:tabular-nums}
+
+/* Always-visible Important Events box */
+.imp-list{display:grid;gap:10px}
+.imp-item{
+  width:100%;
+  text-align:left;
+  font:inherit;
+  color:var(--ink);
+  background:var(--important);
+  border:2px solid var(--dl);
+  border-radius:16px;
+  padding:10px 12px;
+  cursor:pointer;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  transition-property:transform,box-shadow;
+  transition-duration:150ms;
+  transition-timing-function:ease-out;
+}
+.imp-item:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,79,126,.18)}
+.imp-item:active{transform:scale(.98)}
+.imp-item.passed{opacity:.6;border-style:dashed}
+.imp-item.active-day{box-shadow:0 0 0 3px var(--pink)}
+.imp-date{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:12px;
+  padding:4px 8px;
+  text-align:center;
+  min-width:54px;
+  font-variant-numeric:tabular-nums;
+}
+.imp-date b{display:block;font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1;color:var(--dl)}
+.imp-date small{display:block;font-size:11.5px;font-weight:800;color:var(--soft)}
+.imp-info strong{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
+.imp-info span{display:block;font-size:12.5px;font-weight:700;color:light-dark(#7d2241,#f3c2d3);font-variant-numeric:tabular-nums}
+.imp-cd{
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:4px 9px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Bars & legend */
+.bars div{margin:10px 0}
+.bars p{margin:0 0 4px;display:flex;justify-content:space-between;font-weight:800;font-size:14.5px}
+.bars p span{white-space:nowrap;color:var(--soft);font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:9px;background:var(--empty);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;transition-property:width;transition-duration:200ms;transition-timing-function:ease-out}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;font-weight:800;color:var(--soft);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px}
+.note{font-size:13.5px;color:var(--soft);margin:10px 0 0;font-weight:600}
+button.rs{margin-top:10px;border:2px solid var(--line);background:transparent;color:var(--soft);border-radius:12px;padding:8px 14px;font:800 14px Nunito,sans-serif;cursor:pointer;min-height:44px}
+button.rs:hover{border-color:var(--pink);color:var(--ink)}
+
+@media(prefers-reduced-motion:no-preference){
+  .ear{transform-origin:50% 100%;animation:wig 4s ease-in-out infinite}
+}
+@keyframes wig{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-8deg)}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .top{grid-template-columns:minmax(0,1fr) 110px}
+  .bun{width:110px;height:96px}
+  li{grid-template-columns:5.6em minmax(0,1fr) 44px;gap:8px}
+  .t{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1 id="pageTitle">Lịch cá nhân &amp; Mùa thi</h1>
+   <p class="sub" id="pageSub"></p>
+   <div class="cds" id="cds"></div>
+  </div>
+  <svg class="bun" viewBox="0 0 220 190" aria-hidden="true">
+   <ellipse cx="112" cy="176" rx="84" ry="10" fill="var(--line)"/>
+   <path d="M30 150a40 40 0 0 1 40-40 52 52 0 0 1 96 6 34 34 0 0 1 22 34z" fill="var(--card)"/>
+   <g class="ear"><ellipse cx="92" cy="46" rx="13" ry="36" fill="#fff" stroke="var(--ink)" stroke-width="3" transform="rotate(-12 92 46)"/><ellipse cx="92" cy="50" rx="6" ry="24" fill="#ffb3cb" transform="rotate(-12 92 50)"/></g>
+   <ellipse cx="128" cy="44" rx="13" ry="36" fill="#fff" stroke="var(--ink)" stroke-width="3" transform="rotate(14 128 44)"/><ellipse cx="128" cy="48" rx="6" ry="24" fill="#ffb3cb" transform="rotate(14 128 48)"/>
+   <ellipse cx="110" cy="112" rx="52" ry="44" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+   <path d="M86 106q7 6 14 0M120 106q7 6 14 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+   <ellipse cx="80" cy="122" rx="9" ry="6" fill="#ffb3cb"/><ellipse cx="140" cy="122" rx="9" ry="6" fill="#ffb3cb"/>
+   <path d="M104 120q6 6 12 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+   <rect x="126" y="128" width="58" height="40" rx="8" fill="var(--pink)" transform="rotate(8 155 148)"/>
+   <path d="M138 142h34M138 152h22" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(8 155 148)"/>
+   <text x="186" y="40" font-family="Baloo 2,sans-serif" font-size="22" font-weight="800" fill="var(--pink)">z</text><text x="198" y="22" font-family="Baloo 2,sans-serif" font-size="16" font-weight="800" fill="var(--pink)">z</text>
+  </svg>
+ </div>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+ <div class="weekbar">
+  <div class="week-title" id="weekTitle"></div>
+  <div class="week-btns">
+   <button class="wbtn" id="prevWeek" aria-label="Tuần trước">‹ Tuần trước</button>
+   <button class="wbtn today-btn" id="goToday">Hôm nay</button>
+   <button class="wbtn" id="nextWeek" aria-label="Tuần sau">Tuần sau ›</button>
+  </div>
+ </div>
+
+ <div class="strip" id="strip" role="tablist" aria-label="Chọn ngày trong tuần"></div>
+
+ <div class="grid">
+  <section class="day" aria-live="polite">
+   <div class="navs">
+    <button class="nav" id="prevDay" aria-label="Ngày trước">‹</button>
+    <h2 id="dt"></h2>
+    <button class="nav" id="nextDay" aria-label="Ngày sau">›</button>
+   </div>
+   <div class="dl" id="dl"></div>
+   <ol id="list"></ol>
+  </section>
+
+  <aside class="side">
+   <div class="box">
+    <h2 id="ringTitle">Hôm nay xong bao nhiêu</h2>
+    <div class="ring" id="ring"></div>
+   </div>
+
+   <div class="box">
+    <h2>Lịch quan trọng</h2>
+    <div class="imp-list" id="impList"></div>
+   </div>
+
+   <div class="box">
+    <h2 id="barsTitle">Thống kê tuần</h2>
+    <div class="bars" id="bars"></div>
+    <div class="legend">
+     <span><i style="background:var(--normal);border:1.5px solid var(--normal-dot)"></i>Lịch thông thường</span>
+     <span><i style="background:var(--important);border:1.5px solid var(--important-dot)"></i>Lịch quan trọng</span>
+     <span><i style="background:var(--adhoc);border:1.5px solid var(--adhoc-dot)"></i>Lịch phát sinh</span>
+    </div>
+    <p class="note">Dấu tick chỉ lưu trên trình duyệt này.</p>
+    <button class="rs" id="rs">Bỏ tick ngày đang xem</button>
+   </div>
+  </aside>
+ </div>
+</div></main>
+
+<script src="schedule-data.js"></script>
+<script>
+{
+const DATA = window.SCHEDULE_DATA;
+const STORE_KEY = "dalendar_done_v1";
+const WEEKDAYS = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+const SHORT_DAYS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2 = n => String(n).padStart(2, "0");
+const toISO = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const fromISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; };
+const mondayOf = d => { const diff = (d.getDay() + 6) % 7; return addDays(d, -diff); };
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); };
+const fmtShortDate = d => `${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
+const fmtFullDate = d => `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}`;
+const diffDays = (aISO, bISO) => Math.round((fromISO(aISO) - fromISO(bISO)) / 864e5);
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch (e) {} };
+
+const now = new Date();
+const todayISO = toISO(now);
+let selectedISO = todayISO;
+let weekStart = mondayOf(fromISO(selectedISO));
+
+function resolveStart(item) {
+  if (item.start) return item.start;
+  if (item.shift && DATA.shiftTimes[item.shift]) return DATA.shiftTimes[item.shift];
+  return "00:00";
+}
+
+function formatDuration(start, end) {
+  if (!end) return "";
+  const diff = mins(end) - mins(start);
+  if (diff <= 0) return "";
+  const h = Math.floor(diff / 60);
+  const m = diff % 60;
+  if (h && m) return `${h} giờ ${m} phút`;
+  if (h) return `${h} giờ`;
+  return `${m} phút`;
+}
+
+function makeTaskKey(dateISO, item) {
+  return `${dateISO}|${item.type}|${item.start}|${item.title}`;
+}
+
+function getEventsForDate(dateISO) {
+  const dateObj = fromISO(dateISO);
+  const wd = dateObj.getDay();
+  const list = [];
+
+  for (const r of DATA.recurringNormal) {
+    if (r.weekday !== wd) continue;
+    if (r.from && dateISO < r.from) continue;
+    if (r.until && dateISO > r.until) continue;
+    if (Array.isArray(r.excludeDates) && r.excludeDates.includes(dateISO)) continue;
+    const start = resolveStart(r);
+    list.push({
+      type: "normal",
+      start,
+      end: r.end || null,
+      title: r.title,
+      room: r.room || "",
+      tag: r.tag || DATA.categories.normal.short
+    });
+  }
+
+  for (const imp of DATA.importantEvents) {
+    if (imp.date !== dateISO) continue;
+    const start = resolveStart(imp);
+    list.push({
+      type: "important",
+      start,
+      end: imp.end || null,
+      title: imp.title,
+      room: imp.room || "",
+      tag: imp.tag || DATA.categories.important.short
+    });
+  }
+
+  for (const ad of DATA.adhocEvents) {
+    if (ad.date !== dateISO) continue;
+    const start = resolveStart(ad);
+    list.push({
+      type: "adhoc",
+      start,
+      end: ad.end || null,
+      title: ad.title,
+      room: ad.room || "",
+      tag: ad.tag || DATA.categories.adhoc.short
+    });
+  }
+
+  list.sort((a, b) => mins(a.start) - mins(b.start));
+  return list.map(ev => ({ ...ev, key: makeTaskKey(dateISO, ev) }));
+}
+
+function getWeekDays() {
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(weekStart, i);
+    const iso = toISO(d);
+    return { d, iso, events: getEventsForDate(iso) };
+  });
+}
+
+function selectDate(iso) {
+  selectedISO = iso;
+  weekStart = mondayOf(fromISO(iso));
+  renderAll();
+}
+
+function renderHeader() {
+  document.getElementById("pageTitle").textContent = DATA.title;
+  const weekEnd = addDays(weekStart, 6);
+  document.getElementById("pageSub").textContent =
+    `Hiển thị theo tuần (${fmtFullDate(weekStart)} – ${fmtFullDate(weekEnd)}) · 3 loại lịch: Thông thường · Quan trọng · Phát sinh`;
+
+  const sortedImp = [...DATA.importantEvents].sort((a, b) => a.date.localeCompare(b.date));
+  document.getElementById("cds").innerHTML = sortedImp.map(ev => {
+    const d = fromISO(ev.date);
+    const start = resolveStart(ev);
+    const k = diffDays(ev.date, todayISO);
+    if (k < 0) {
+      return `<button class="cd done" data-jump="${esc(ev.date)}"><b>Xong</b><span>${esc(ev.title)}</span><small>${fmtFullDate(d)} · ${esc(start)}${ev.room ? " · " + esc(ev.room) : ""}</small></button>`;
+    }
+    return `<button class="cd" data-jump="${esc(ev.date)}"><b>${k === 0 ? "Hôm nay" : k + " ngày"}</b><span>${esc(ev.title)}</span><small>${fmtFullDate(d)} · ${esc(start)}${ev.room ? " · " + esc(ev.room) : ""}</small></button>`;
+  }).join("");
+}
+
+function renderStrip(weekDays) {
+  const weekEnd = weekDays[6].d;
+  document.getElementById("weekTitle").textContent = `Tuần ${fmtShortDate(weekStart)} – ${fmtFullDate(weekEnd)}`;
+
+  document.getElementById("strip").innerHTML = weekDays.map(({ d, iso, events }) => {
+    const wd = d.getDay();
+    const isWe = wd === 0 || wd === 6;
+    const isSelected = iso === selectedISO;
+    const isToday = iso === todayISO;
+    const isJan = d.getMonth() === 0;
+    const isFull = events.length > 0 && events.every(ev => done[ev.key]);
+
+    const hasNormal = events.some(e => e.type === "normal");
+    const hasImportant = events.some(e => e.type === "important");
+    const hasAdhoc = events.some(e => e.type === "adhoc");
+
+    return `<button class="st${isWe ? " we" : ""}${isJan ? " jan" : ""}${isToday ? " today" : ""}${isSelected ? " on" : ""}${isFull ? " full" : ""}" role="tab" aria-selected="${isSelected}" data-iso="${iso}">
+      <small>${SHORT_DAYS[wd]}${d.getDate() === 1 ? " · Th1" : ""}</small>
+      <span class="big">${d.getDate()}</span>
+      <span class="dots">${hasImportant ? '<i class="d-important" title="Lịch quan trọng"></i>' : ""}${hasNormal ? '<i class="d-normal" title="Lịch thông thường"></i>' : ""}${hasAdhoc ? '<i class="d-adhoc" title="Lịch phát sinh"></i>' : ""}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderDay(events) {
+  const d = fromISO(selectedISO);
+  const wdName = WEEKDAYS[d.getDay()];
+  document.getElementById("dt").textContent = `${wdName}, ${fmtFullDate(d)}${selectedISO === todayISO ? " · hôm nay" : ""}`;
+
+  const imps = events.filter(e => e.type === "important");
+  document.getElementById("dl").textContent = imps.length
+    ? "Quan trọng: " + imps.map(e => `${e.title} (${e.start}${e.room ? " · " + e.room : ""})`).join(" | ")
+    : "";
+
+  const nowMins = selectedISO === todayISO ? now.getHours() * 60 + now.getMinutes() : -1;
+  const listEl = document.getElementById("list");
+
+  if (!events.length) {
+    listEl.innerHTML = `<div class="empty-day">Không có lịch cố định trong ngày này — nghỉ ngơi hoặc thêm lịch phát sinh khi cần nhé!</div>`;
+    return;
+  }
+
+  listEl.innerHTML = events.map(ev => {
+    const isNow = ev.end ? (nowMins >= mins(ev.start) && nowMins < mins(ev.end)) : false;
+    const isOk = !!done[ev.key];
+    const dur = formatDuration(ev.start, ev.end);
+    const timeLabel = ev.end ? `${ev.start}–${ev.end}` : ev.start;
+    const typeLabel = DATA.categories[ev.type].label;
+
+    return `<li class="${isOk ? "ok" : ""}${isNow ? " now" : ""}">
+      <span class="t">${esc(timeLabel)}</span>
+      <div class="a k-${ev.type}">
+        <em>${esc(typeLabel)}${dur ? " · " + esc(dur) : ""}${isNow ? " · đang diễn ra" : ""}</em>
+        <strong>${esc(ev.title)}</strong>
+        ${(ev.room || (ev.tag && ev.tag !== DATA.categories[ev.type].short)) ? `<div class="meta">${ev.tag && ev.tag !== DATA.categories[ev.type].short ? `<span class="pill">${esc(ev.tag)}</span>` : ""}${ev.room ? `<span class="pill">Phòng ${esc(ev.room)}</span>` : ""}</div>` : ""}
+      </div>
+      <button class="ck" data-k="${esc(ev.key)}" aria-label="Đánh dấu xong ${esc(ev.title)}" aria-pressed="${isOk}">
+        <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </li>`;
+  }).join("");
+}
+
+function renderRing(events) {
+  const d = fromISO(selectedISO);
+  document.getElementById("ringTitle").textContent = selectedISO === todayISO
+    ? "Hôm nay xong bao nhiêu"
+    : `Ngày ${fmtShortDate(d)} xong bao nhiêu`;
+
+  const total = events.length;
+  const completed = events.filter(ev => done[ev.key]).length;
+  const ratio = total ? completed / total : 0;
+  const C = 2 * Math.PI * 44;
+
+  let msg = "việc trong ngày";
+  if (total === 0) msg = "Ngày trống lịch";
+  else if (ratio === 1) msg = "Xong hết rồi, giỏi quá!";
+  else if (ratio >= 0.5) msg = "Đã quá nửa, cố lên!";
+
+  document.getElementById("ring").innerHTML = `
+    <svg viewBox="0 0 110 110">
+      <circle cx="55" cy="55" r="44" fill="none" stroke="var(--empty)" stroke-width="14"/>
+      <circle cx="55" cy="55" r="44" fill="none" stroke="var(--pink)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * ratio} ${C}" transform="rotate(-90 55 55)"/>
+    </svg>
+    <div>
+      <div class="big">${completed}/${total}</div>
+      <div style="color:var(--soft);font-weight:800">${msg}</div>
+    </div>`;
+}
+
+function renderImportantAlways() {
+  const sorted = [...DATA.importantEvents].sort((a, b) => a.date.localeCompare(b.date));
+  document.getElementById("impList").innerHTML = sorted.map(ev => {
+    const d = fromISO(ev.date);
+    const start = resolveStart(ev);
+    const k = diffDays(ev.date, todayISO);
+    const passed = k < 0;
+    const isActiveDay = ev.date === selectedISO;
+    const cdText = passed ? "Đã qua" : (k === 0 ? "Hôm nay" : `Còn ${k} ngày`);
+
+    return `<button class="imp-item${passed ? " passed" : ""}${isActiveDay ? " active-day" : ""}" data-jump="${esc(ev.date)}">
+      <div class="imp-date"><b>${p2(d.getDate())}/${p2(d.getMonth() + 1)}</b><small>${SHORT_DAYS[d.getDay()]} · ${d.getFullYear()}</small></div>
+      <div class="imp-info">
+        <strong>${esc(ev.title)}</strong>
+        <span>${esc(start)}${ev.room ? " · Phòng " + esc(ev.room) : ""}${ev.tag ? " · " + esc(ev.tag) : ""}</span>
+      </div>
+      <span class="imp-cd">${cdText}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderWeekBars(weekDays) {
+  const weekEnd = weekDays[6].d;
+  document.getElementById("barsTitle").textContent = `Tuần ${fmtShortDate(weekStart)} – ${fmtShortDate(weekEnd)}`;
+
+  const stats = {
+    normal: { label: DATA.categories.normal.label, total: 0, done: 0, color: "var(--normal-dot)" },
+    important: { label: DATA.categories.important.label, total: 0, done: 0, color: "var(--important-dot)" },
+    adhoc: { label: DATA.categories.adhoc.label, total: 0, done: 0, color: "var(--adhoc-dot)" }
+  };
+
+  for (const day of weekDays) {
+    for (const ev of day.events) {
+      stats[ev.type].total += 1;
+      if (done[ev.key]) stats[ev.type].done += 1;
+    }
+  }
+
+  document.getElementById("bars").innerHTML = Object.values(stats).map(s => {
+    const pct = s.total ? (s.done / s.total) * 100 : 0;
+    return `<div>
+      <p>${esc(s.label)}<span>${s.done} / ${s.total} việc</span></p>
+      <div class="bar"><i style="width:${pct}%;background:${s.color}"></i></div>
+    </div>`;
+  }).join("");
+}
+
+function renderAll() {
+  const weekDays = getWeekDays();
+  const currentDay = weekDays.find(x => x.iso === selectedISO) || weekDays[0];
+  renderHeader();
+  renderStrip(weekDays);
+  renderDay(currentDay.events);
+  renderRing(currentDay.events);
+  renderImportantAlways();
+  renderWeekBars(weekDays);
+}
+
+document.getElementById("strip").addEventListener("click", e => {
+  const b = e.target.closest(".st");
+  if (!b) return;
+  selectDate(b.dataset.iso);
+});
+
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest(".ck");
+  if (!b) return;
+  const k = b.dataset.k;
+  if (done[k]) delete done[k];
+  else done[k] = true;
+  save();
+  renderAll();
+});
+
+document.addEventListener("click", e => {
+  const jumpBtn = e.target.closest("[data-jump]");
+  if (!jumpBtn) return;
+  selectDate(jumpBtn.dataset.jump);
+});
+
+document.getElementById("prevDay").onclick = () => selectDate(toISO(addDays(fromISO(selectedISO), -1)));
+document.getElementById("nextDay").onclick = () => selectDate(toISO(addDays(fromISO(selectedISO), 1)));
+document.getElementById("prevWeek").onclick = () => selectDate(toISO(addDays(fromISO(selectedISO), -7)));
+document.getElementById("nextWeek").onclick = () => selectDate(toISO(addDays(fromISO(selectedISO), 7)));
+document.getElementById("goToday").onclick = () => selectDate(todayISO);
+
+document.getElementById("rs").onclick = () => {
+  const prefix = selectedISO + "|";
+  Object.keys(done).forEach(k => { if (k.startsWith(prefix)) delete done[k]; });
+  save();
+  renderAll();
+};
+
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowLeft") document.getElementById("prevDay").click();
+  if (e.key === "ArrowRight") document.getElementById("nextDay").click();
+});
+
+renderAll();
+}
+</script>
+</body>
+</html>
