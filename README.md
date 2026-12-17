@@ -14,7 +14,9 @@ Trang web lịch cá nhân tĩnh (1 file HTML duy nhất, không database), hi�
 
 ## Cấu trúc thư mục
 
-- `index.html`: File duy nhất chứa giao diện HTML/CSS/JS và dữ liệu `window.SCHEDULE_DATA` (tự động thích ứng Sáng/Tối và tương thích iOS Safari).
+- `index.html`: File chính chứa giao diện HTML/CSS/JS, cấu hình Web App (`apple-mobile-web-app-capable`, `apple-touch-icon`) và dữ liệu `window.SCHEDULE_DATA` (tự động thích ứng Sáng/Tối và tương thích iOS Safari / Add to Home Screen).
+- `manifest.webmanifest`: Cấu hình PWA (`display: standalone`, tên app `Cậu chủ`) cho iPhone/Android khi thêm ra màn hình chính.
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`: Bộ logo & icon chú thỏ trên nền gradient tối.
 
 ## Cách cập nhật lịch
 

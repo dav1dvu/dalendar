@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#4a2050" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Cậu chủ">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
 <title>Lịch cá nhân &amp; Mùa thi</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -101,12 +101,13 @@ body{
 h1,h2,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.12;letter-spacing:-.015em;margin:0}
 .num{font-variant-numeric:tabular-nums}
 .band{padding:clamp(18px,2.8vw,32px) max(4vw,20px)}
+button{-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1160px;margin:0 auto}
 
 /* Header — classic pastel gradient flowing into page ground */
 header.band{
   background:linear-gradient(180deg,var(--hdr-top),var(--bg));
-  padding-top:calc(clamp(16px,2.4vw,26px) + env(safe-area-inset-top,0px));
+  padding-top:calc(clamp(16px,2.4vw,26px) + env(safe-area-inset-top, 0px));
   padding-bottom:clamp(16px,2.4vw,24px);
 }
 .top{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:12px 20px;align-items:end}
@@ -153,7 +154,7 @@ h1{font-size:clamp(24px,2.6vw,30px);font-weight:800;text-wrap:balance}
 .cd.is-selected{border-color:var(--pink);background:var(--pink-tint)}
 
 /* Main workspace */
-main.band{padding-top:20px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+main.band{padding-top:20px;padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px))}
 .weekbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .week-title{font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .week-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -513,9 +514,9 @@ button.rs:active{transform:scale(.96)}
   .box-stats{order:4}
 }
 @media(max-width:600px){
-  .band{padding:14px calc(18px + env(safe-area-inset-right,0px)) 14px calc(18px + env(safe-area-inset-left,0px))}
-  header.band{padding:calc(14px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) 14px calc(18px + env(safe-area-inset-left,0px))}
-  main.band{padding-top:14px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .band{padding:14px calc(18px + env(safe-area-inset-right, 0px)) 14px calc(18px + env(safe-area-inset-left, 0px))}
+  header.band{padding-top:calc(14px + env(safe-area-inset-top, 0px));padding-bottom:14px}
+  main.band{padding-top:14px;padding-bottom:calc(28px + env(safe-area-inset-bottom, 0px))}
   .top{grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center}
   .top-head{grid-column:1;grid-row:1}
   .bun{grid-column:2;grid-row:1;width:84px;height:74px;align-self:center}
