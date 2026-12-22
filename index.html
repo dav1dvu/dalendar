@@ -663,6 +663,8 @@ window.SCHEDULE_DATA = {
 
   // 2. LỊCH QUAN TRỌNG (luôn hiển thị khu vực riêng dù chưa đến ngày)
   importantEvents: [
+    { date: "2026-12-29", start: "14:10", end: null, title: "Nộp báo cáo TWP", tag: "Nộp báo cáo" },
+    { date: "2027-01-04", start: "12:30", end: null, title: "Nộp báo cáo cá nhân DWH&BI", tag: "Nộp báo cáo" },
     { date: "2027-01-08", shift: 4, start: "15:00", end: null, title: "Thi Hệ thống phân tán", room: "D4-502", tag: "Thi · Kíp 4" },
     { date: "2027-01-13", shift: 4, start: "15:00", end: null, title: "Thi Thương mại điện tử", room: "D9-205", tag: "Thi · Kíp 4" },
     { date: "2027-01-15", shift: 4, start: "15:00", end: null, title: "Thi Phân tích kinh doanh", room: "D9-201", tag: "Thi · Kíp 4" },
@@ -830,8 +832,12 @@ window.SCHEDULE_DATA = {
     document.getElementById("pageSub").textContent =
       "Theo tuần (" + fmtFullDate(weekStart) + " – " + fmtFullDate(weekEnd) + ") · Thông thường · Quan trọng · Phát sinh";
 
-    var sortedImp = DATA.importantEvents.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
-    document.getElementById("cds").innerHTML = sortedImp.map(function (ev, idx) {
+    var sortedImp = DATA.importantEvents.slice().sort(function (a, b) {
+      return a.date.localeCompare(b.date) || mins(resolveStart(a)) - mins(resolveStart(b));
+    });
+    var upcomingImp = sortedImp.filter(function (ev) { return diffDays(ev.date, todayISO) >= 0; });
+    var headerImp = upcomingImp.length ? upcomingImp.slice(0, 4) : sortedImp.slice(-4);
+    document.getElementById("cds").innerHTML = headerImp.map(function (ev, idx) {
       var d = fromISO(ev.date);
       var start = resolveStart(ev);
       var k = diffDays(ev.date, todayISO);
