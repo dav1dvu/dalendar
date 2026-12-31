@@ -652,8 +652,8 @@ window.SCHEDULE_DATA = {
     { weekday: 4, start: "09:00", end: "11:00", title: "Seminar", until: "2026-12-31" },
     { weekday: 4, start: "16:00", end: "17:30", title: "Phân tích kinh doanh", until: "2026-12-31" },
     { weekday: 5, start: "14:10", end: "17:30", title: "Khởi sự kinh doanh", until: "2026-12-25" },
-    { weekday: 5, start: "18:30", end: "20:30", title: "Dạy Linh, Minh, Ý", until: null },
-    { weekday: 6, start: "17:00", end: "19:00", title: "Dạy Quân", until: null }
+    { weekday: 5, start: "18:30", end: "20:30", title: "Dạy Linh, Minh, Ý", until: null, excludeDates: ["2027-01-01"] },
+    { weekday: 6, start: "17:00", end: "19:00", title: "Dạy Quân", until: null, excludeDates: ["2027-01-02"] }
   ],
 
   // 1b. LỊCH THÔNG THƯỜNG (một lần theo ngày cụ thể, không lặp)
@@ -678,7 +678,8 @@ window.SCHEDULE_DATA = {
   // Mẫu: { date: "2026-12-19", start: "19:30", end: "21:00", title: "Họp nhóm", room: "Online", tag: "Phát sinh" }
   adhocEvents: [
     { date: "2026-12-20", start: "10:00", end: null, title: "Đặt chỗ và bánh sinh nhật Huệ" },
-    { date: "2026-12-28", start: "08:00", end: null, title: "Đặt xe cho Huệ" }
+    { date: "2026-12-28", start: "08:00", end: null, title: "Đặt xe cho Huệ" },
+    { date: "2026-12-31", start: "16:00", end: null, title: "Giao máy" }
   ]
 };
 
@@ -840,7 +841,7 @@ window.SCHEDULE_DATA = {
       return a.date.localeCompare(b.date) || mins(resolveStart(a)) - mins(resolveStart(b));
     });
     var upcomingImp = sortedImp.filter(function (ev) { return diffDays(ev.date, todayISO) >= 0; });
-    var headerImp = upcomingImp.length ? upcomingImp.slice(0, 4) : sortedImp.slice(-4);
+    var headerImp = upcomingImp.slice(0, 4);
     document.getElementById("cds").innerHTML = headerImp.map(function (ev, idx) {
       var d = fromISO(ev.date);
       var start = resolveStart(ev);
@@ -972,18 +973,24 @@ window.SCHEDULE_DATA = {
   }
 
   function renderImportantAlways() {
-    var sorted = DATA.importantEvents.slice().sort(function (a, b) {
+    var upcoming = DATA.importantEvents.slice().filter(function (ev) {
+      return diffDays(ev.date, todayISO) >= 0;
+    }).sort(function (a, b) {
       return a.date.localeCompare(b.date) || mins(resolveStart(a)) - mins(resolveStart(b));
     });
-    document.getElementById("impList").innerHTML = sorted.map(function (ev) {
+    var impListEl = document.getElementById("impList");
+    if (!upcoming.length) {
+      impListEl.innerHTML = '<div class="empty-day">Không còn lịch quan trọng sắp tới.</div>';
+      return;
+    }
+    impListEl.innerHTML = upcoming.map(function (ev) {
       var d = fromISO(ev.date);
       var start = resolveStart(ev);
       var k = diffDays(ev.date, todayISO);
-      var passed = k < 0;
       var isActiveDay = ev.date === selectedISO;
-      var cdText = passed ? "Đã qua" : (k === 0 ? "Hôm nay" : "Còn " + k + " ngày");
+      var cdText = k === 0 ? "Hôm nay" : "Còn " + k + " ngày";
 
-      return '<button class="imp-item' + (passed ? " passed" : "") + (isActiveDay ? " active-day" : "") + '" data-jump="' + esc(ev.date) + '">' +
+      return '<button class="imp-item' + (isActiveDay ? " active-day" : "") + '" data-jump="' + esc(ev.date) + '">' +
         '<div class="imp-date"><b>' + p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "</b><small>" + SHORT_DAYS[d.getDay()] + " · " + d.getFullYear() + "</small></div>" +
         '<div class="imp-info">' +
           "<strong>" + esc(ev.title) + "</strong>" +
